@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project structure
+- All editable text, links and project data live in `src/content/portfolio.ts`; components read from it and never hard-code personal content. Why: the owner must be able to edit details in one place.
+- Portfolio UI lives in `src/components/portfolio/`; the open section is URL state (`?open=<id>`) on `/`. Why: the back button closes a section and sections can be shared.
+- Animation uses the `motion` package; colours and fonts are tokens in `src/styles.css`. Why: one animation language and one palette.
