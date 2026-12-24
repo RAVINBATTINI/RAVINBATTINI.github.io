@@ -1,6 +1,6 @@
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import type { PointerEvent } from "react";
-import portrait from "@/assets/ravin-portrait.webp.asset.json";
+import portrait from "/rawin-portfolio.jpg";
 import { profile, ui } from "@/content/portfolio";
 import { INTRO_SECONDS } from "./Intro";
 import { EASE } from "./motion";
