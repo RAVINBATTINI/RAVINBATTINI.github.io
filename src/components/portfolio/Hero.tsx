@@ -106,7 +106,7 @@ export function Hero() {
         >
           <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-muted max-lg:aspect-[5/4]">
             <motion.img
-              src={portrait.url}
+              src={portrait}
               alt={`${profile.name} smiling, leaning beside a motorcycle`}
               width={1080}
               height={1074}
