@@ -189,3 +189,21 @@
   line-height: 0.92;
   letter-spacing: -0.015em;
 }
+
+@keyframes scroll-hint {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* The moving stroke inside the hero's scroll indicator */
+@utility scroll-hint {
+  animation: scroll-hint 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

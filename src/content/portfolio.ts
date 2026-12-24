@@ -341,3 +341,21 @@ export const site = {
   description:
     "The portfolio of Ravin Battini, a Computer Science and Engineering student exploring technology, artificial intelligence and meaningful digital experiences.",
 };
+
+/* Small labels used on buttons and links */
+export const ui = {
+  explore: "Explore my world",
+  scroll: "Scroll",
+  worldEyebrow: "Nine ways in",
+  worldHeading: "Choose where to begin.",
+  open: "Open",
+  close: "Close",
+  menu: "Menu",
+  next: "Next",
+  backToProjects: "All projects",
+  viewLive: "View live project",
+  viewCode: "View on GitHub",
+  viewProject: "View project",
+  backToTop: "Back to top",
+  footerNote: "This portfolio grows as I learn.",
+};
