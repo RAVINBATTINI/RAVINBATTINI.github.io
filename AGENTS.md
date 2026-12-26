@@ -33,3 +33,4 @@ use the editor.
 - All editable text, links and project data live in `src/content/portfolio.ts`; components read from it and never hard-code personal content. Why: the owner must be able to edit details in one place.
 - Portfolio UI lives in `src/components/portfolio/`; the open section is URL state (`?open=<id>`) on `/`. Why: the back button closes a section and sections can be shared.
 - Animation uses the `motion` package; colours and fonts are tokens in `src/styles.css`. Why: one animation language and one palette.
+- The floating blocks are three.js (React Three Fiber) in `src/components/portfolio/blocks/`: shapes are plain maths in `shapes.ts`, every scene goes through `Blocks` (lazy-loaded, instanced, paused off screen, still drawing as fallback). Before changing them, read the `3d-game` skill when it is in your skill list. Why: flicker and lag in a three.js scene have causes the obvious fix misses.

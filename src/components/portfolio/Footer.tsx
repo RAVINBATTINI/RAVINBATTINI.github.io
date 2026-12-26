@@ -1,7 +1,10 @@
 import { connect, contact, profile, ui } from "@/content/portfolio";
+import { Blocks, useNarrow } from "./blocks/Blocks";
+import { BLOCK_COUNTS, line } from "./blocks/shapes";
 import { Reveal } from "./parts";
 
 export function Footer() {
+  const narrow = useNarrow();
   const links = [
     { label: "GitHub", href: contact.github },
     { label: "Instagram", href: contact.instagram },
@@ -16,7 +19,15 @@ export function Footer() {
           <p className="display max-w-3xl text-3xl italic leading-tight md:text-5xl">
             {connect.closing[0]}
           </p>
-          <p className="mt-4 text-base text-muted-foreground md:text-lg">{connect.closing[1]}</p>
+          <Blocks
+            className="h-20 w-full max-w-3xl md:h-24"
+            layout={line(narrow ? BLOCK_COUNTS.footer.narrow : BLOCK_COUNTS.footer.wide)}
+            assembleOnView
+            duration={2}
+            spread={[1, 0.9, 3]}
+            fit={[0.97, 0.6]}
+          />
+          <p className="text-base text-muted-foreground md:text-lg">{connect.closing[1]}</p>
         </Reveal>
         <p
           aria-hidden="true"

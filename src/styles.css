@@ -101,6 +101,9 @@
   --ring: oklch(0.45 0.01 70);
   /* The single restrained accent */
   --brand: oklch(0.5 0.085 62);
+  /* The floating blocks: brushed metal and frosted glass */
+  --block-metal: oklch(0.42 0.008 70);
+  --block-glass: oklch(0.3 0.006 70);
   --chart-1: var(--brand);
   --chart-2: var(--foreground);
   --chart-3: var(--muted-foreground);
@@ -134,6 +137,8 @@
   --input: oklch(0.935 0.016 85 / 20%);
   --ring: oklch(0.72 0.012 80);
   --brand: oklch(0.79 0.075 75);
+  --block-metal: oklch(0.74 0.012 80);
+  --block-glass: oklch(0.935 0.016 85);
 }
 
 @layer base {
@@ -206,4 +211,11 @@
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
+}
+
+/* Fine film grain, drawn once as a small repeating tile of SVG noise */
+@utility grain {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
