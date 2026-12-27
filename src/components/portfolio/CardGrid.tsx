@@ -152,7 +152,7 @@ export function CardGrid({ openId }: { openId?: SectionId }) {
             }`}
           >
             <Blocks
-              className="size-full"
+              className="relative size-full"
               layout={sectionShape(shape)}
               assembled={Boolean(shown)}
               duration={0.9}

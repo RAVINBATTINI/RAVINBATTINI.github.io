@@ -20,7 +20,7 @@ export function Footer() {
             {connect.closing[0]}
           </p>
           <Blocks
-            className="h-20 w-full max-w-3xl md:h-24"
+            className="relative h-20 w-full max-w-3xl md:h-24"
             layout={line(narrow ? BLOCK_COUNTS.footer.narrow : BLOCK_COUNTS.footer.wide)}
             assembleOnView
             duration={2}

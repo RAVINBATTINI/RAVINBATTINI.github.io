@@ -93,6 +93,7 @@ type BlocksProps = Omit<BlockOptions, "assembled"> & {
 
 /**
  * A field of floating blocks that gather into a shape.
+ * The className must position it (relative or absolute).
  * Falls back to a still drawing without WebGL or when motion is reduced.
  */
 export function Blocks({ assembled = true, assembleOnView = false, className = "", ...options }: BlocksProps) {
@@ -136,7 +137,7 @@ export function Blocks({ assembled = true, assembleOnView = false, className = "
   const still = Boolean(reduce) || supported === false || failed;
 
   return (
-    <div ref={ref} aria-hidden="true" className={`pointer-events-none relative ${className}`}>
+    <div ref={ref} aria-hidden="true" className={`pointer-events-none ${className}`}>
       {hydrated && still && (
         <BlocksStill
           layout={options.layout}

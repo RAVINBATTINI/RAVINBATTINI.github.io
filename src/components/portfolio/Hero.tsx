@@ -1,11 +1,13 @@
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useEffect, useState, type PointerEvent } from "react";
-import portrait from "/rawin-portfolio.jpg";
 import { profile, ui } from "@/content/portfolio";
 import { Blocks, useNarrow } from "./blocks/Blocks";
 import { BLOCK_COUNTS, monogram } from "./blocks/shapes";
 import { INTRO_SECONDS } from "./Intro";
 import { EASE } from "./motion";
+
+/** The photo in the public folder; replace that file to change the picture. */
+const portrait = "/rawin-portfolio.jpg";
 
 const START = INTRO_SECONDS + 0.25;
 const headline = ["Building", "the", "unexpected."];
@@ -50,8 +52,8 @@ export function Hero() {
         assembled={gathered}
         duration={2}
         spread={[1.05, 1.05, 7]}
-        fit={narrow ? [0.5, 0.16] : [0.2, 0.24]}
-        offset={narrow ? [0.2, -0.02] : [0.06, 0.24]}
+        fit={narrow ? [0.4, 0.14] : [0.2, 0.26]}
+        offset={narrow ? [0.25, 0.015] : [-0.035, 0.175]}
         rotation={[0.1, -0.35]}
         tilt
         scrollDrift
