@@ -1,13 +1,19 @@
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import type { PointerEvent } from "react";
 import { profile, ui } from "@/content/portfolio";
-import { INTRO_SECONDS } from "./Intro";
-import { EASE } from "./motion";
+import { after, OPENING } from "./Intro";
+import { Lift } from "./parts";
 
 /** The photo in the public folder; replace that file to change the picture. */
 const portrait = "/rawin-portfolio.jpg";
 
-const START = INTRO_SECONDS + 0.25;
 const headline = ["Building", "the", "unexpected."];
 
 export function Hero() {
@@ -20,8 +26,13 @@ export function Hero() {
   const rotateX = useTransform(sy, [-0.5, 0.5], [4, -4]);
   const imageX = useTransform(sx, [-0.5, 0.5], [10, -10]);
 
+  // The photo trails slightly behind the text as the page scrolls away.
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const drift = useTransform(scrollY, (y) => (reduce ? 0 : Math.min(Math.max(y, 0) * 0.06, 40)));
+
   const onMove = (event: PointerEvent<HTMLElement>) => {
-    if (event.pointerType !== "mouse") return;
+    if (reduce || event.pointerType !== "mouse") return;
     const rect = event.currentTarget.getBoundingClientRect();
     px.set((event.clientX - rect.left) / rect.width - 0.5);
     py.set((event.clientY - rect.top) / rect.height - 0.5);
@@ -39,52 +50,51 @@ export function Hero() {
       className="relative mx-auto grid min-h-svh max-w-[100rem] content-center gap-10 px-5 pb-16 pt-24 md:px-12 lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-20 lg:pt-28"
     >
       <div className="lg:col-span-7 lg:pb-4">
-        <motion.p
-          className="eyebrow text-brand"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: START }}
-        >
+        <p className="eyebrow intro-in text-brand" style={after(OPENING.role)}>
           {profile.roles[0]}
-        </motion.p>
+        </p>
         <h1 className="display mt-6 text-[clamp(3.5rem,16vw,7rem)] lg:text-[clamp(6rem,9.4vw,10.5rem)]">
           <span className="sr-only">{profile.name}. </span>
           {headline.map((word, index) => (
             <span key={word} className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
-              <motion.span
-                className={`block ${index === 2 ? "italic" : ""}`}
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 1.1, ease: EASE, delay: START + index * 0.12 }}
+              <span
+                className={`intro-rise block ${index === 2 ? "italic" : ""}`}
+                style={after(OPENING.headline + index * OPENING.headlineStep)}
               >
                 {word}
-              </motion.span>
+              </span>
             </span>
           ))}
         </h1>
-        <motion.div
-          className="mt-10 max-w-xl"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EASE, delay: START + 0.55 }}
-        >
-          <p className="display text-2xl italic leading-tight md:text-3xl">
+        <div className="mt-10 max-w-xl">
+          <p
+            style={after(OPENING.line)}
+            className="intro-in display text-2xl italic leading-tight md:text-3xl"
+          >
             {profile.supportingLine}
           </p>
-          <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">
+          <p
+            style={after(OPENING.text)}
+            className="intro-in mt-5 text-base leading-relaxed text-muted-foreground md:text-lg"
+          >
             {profile.introduction}
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
-            <a
-              href="#world"
-              className="group inline-flex h-14 items-center gap-4 rounded-full bg-foreground pl-7 pr-6 text-background transition-transform duration-500 hover:-translate-y-0.5"
-            >
-              <span className="eyebrow">{ui.explore}</span>
-              <span
-                aria-hidden="true"
-                className="block h-px w-8 origin-left bg-background transition-transform duration-500 group-hover:scale-x-150"
-              />
-            </a>
+          <div
+            style={after(OPENING.buttons)}
+            className="intro-in mt-9 flex flex-wrap items-center gap-x-8 gap-y-5"
+          >
+            <Lift kind="button">
+              <a
+                href="#world"
+                className="group inline-flex h-14 items-center gap-4 rounded-full bg-foreground pl-7 pr-6 text-background transition-transform duration-500 hover:-translate-y-0.5"
+              >
+                <span className="eyebrow">{ui.explore}</span>
+                <span
+                  aria-hidden="true"
+                  className="block h-px w-8 origin-left bg-background transition-transform duration-500 group-hover:scale-x-150"
+                />
+              </a>
+            </Lift>
             <span className="flex items-center gap-3 text-muted-foreground" aria-hidden="true">
               <span className="relative block h-10 w-px overflow-hidden bg-border">
                 <span className="scroll-hint absolute inset-0 bg-foreground" />
@@ -92,18 +102,15 @@ export function Hero() {
               <span className="eyebrow">{ui.scroll}</span>
             </span>
           </div>
-        </motion.div>
+        </div>
       </div>
 
-      <motion.div
-        className="order-first lg:order-none lg:col-span-5"
-        style={{ perspective: 1200 }}
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.2, ease: EASE, delay: START + 0.2 }}
+      <div
+        className="intro-portrait order-first lg:order-none lg:col-span-5"
+        style={{ perspective: 1200, ...after(OPENING.portrait) }}
       >
         <motion.figure
-          style={{ rotateX, rotateY }}
+          style={{ rotateX, rotateY, y: drift }}
           className="relative mx-auto w-full max-w-md lg:max-w-none"
         >
           <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-muted max-lg:aspect-[5/4]">
@@ -126,7 +133,7 @@ export function Hero() {
             className="pointer-events-none absolute -left-3 -top-3 hidden size-16 border-l border-t border-brand lg:block"
           />
         </motion.figure>
-      </motion.div>
+      </div>
     </section>
   );
 }

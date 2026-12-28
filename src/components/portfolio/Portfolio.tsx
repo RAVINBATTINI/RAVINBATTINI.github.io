@@ -7,6 +7,7 @@ import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { Intro } from "./Intro";
 import { ProjectLayer } from "./ProjectLayer";
+import { PageProgress } from "./scroll";
 import { SectionLayer } from "./SectionLayer";
 
 export function Portfolio({ open, project }: { open?: SectionId; project?: string }) {
@@ -19,6 +20,7 @@ export function Portfolio({ open, project }: { open?: SectionId; project?: strin
       <Intro />
       <Cursor />
       <div inert={Boolean(section)}>
+        <PageProgress />
         <Header />
         <main>
           <Hero />
@@ -26,10 +28,11 @@ export function Portfolio({ open, project }: { open?: SectionId; project?: strin
         </main>
         <Footer />
       </div>
-      <AnimatePresence>
+      {/* A section opened straight from a shared link is there at once, without its entrance. */}
+      <AnimatePresence initial={false}>
         {section && <SectionLayer key={section.id} section={section} active={!openProject} />}
       </AnimatePresence>
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {openProject && <ProjectLayer key={openProject.id} project={openProject} />}
       </AnimatePresence>
     </MotionConfig>

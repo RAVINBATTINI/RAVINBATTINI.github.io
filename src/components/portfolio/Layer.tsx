@@ -3,6 +3,8 @@ import { motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { ui, type SectionId } from "@/content/portfolio";
 import { EASE, useLayer } from "./motion";
+import { Lift } from "./parts";
+import { AreaProgress, ScrollArea } from "./scroll";
 
 export type PortfolioSearch = { open?: SectionId; project?: string };
 
@@ -56,6 +58,7 @@ export function Layer({
   const reduce = useReducedMotion();
   const navigate = useNavigate();
   const closeRef = useRef<HTMLAnchorElement>(null);
+  const area = useRef<HTMLDivElement>(null);
 
   const close = useCallback(() => {
     void navigate({ to: "/", search: closeSearch, resetScroll: false });
@@ -72,6 +75,7 @@ export function Layer({
 
   return (
     <motion.div
+      ref={area}
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -91,22 +95,25 @@ export function Layer({
           tone === "raised" ? "bg-card/80" : "bg-background/80"
         }`}
       >
+        <AreaProgress area={area} />
         <p className="eyebrow min-w-0 truncate text-muted-foreground">{barLabel}</p>
-        <Link
-          ref={closeRef}
-          to="/"
-          search={closeSearch}
-          resetScroll={false}
-          className="group inline-flex h-11 shrink-0 items-center gap-3 rounded-full border border-border pl-5 pr-4 transition-colors hover:border-foreground"
-        >
-          <span className="eyebrow">{closeLabel}</span>
-          <span aria-hidden="true" className="relative block size-3.5">
-            <span className="absolute left-0 top-1/2 h-px w-full rotate-45 bg-foreground transition-transform duration-500 group-hover:rotate-[135deg]" />
-            <span className="absolute left-0 top-1/2 h-px w-full -rotate-45 bg-foreground transition-transform duration-500 group-hover:rotate-45" />
-          </span>
-        </Link>
+        <Lift kind="button">
+          <Link
+            ref={closeRef}
+            to="/"
+            search={closeSearch}
+            resetScroll={false}
+            className="group inline-flex h-11 shrink-0 items-center gap-3 rounded-full border border-border pl-5 pr-4 transition-colors hover:border-foreground"
+          >
+            <span className="eyebrow">{closeLabel}</span>
+            <span aria-hidden="true" className="relative block size-3.5">
+              <span className="absolute left-0 top-1/2 h-px w-full rotate-45 bg-foreground transition-transform duration-500 group-hover:rotate-[135deg]" />
+              <span className="absolute left-0 top-1/2 h-px w-full -rotate-45 bg-foreground transition-transform duration-500 group-hover:rotate-45" />
+            </span>
+          </Link>
+        </Lift>
       </div>
-      {children}
+      <ScrollArea.Provider value={area}>{children}</ScrollArea.Provider>
     </motion.div>
   );
 }

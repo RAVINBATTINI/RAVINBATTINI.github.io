@@ -207,3 +207,133 @@
     animation: none;
   }
 }
+
+/*
+ * Opening sequence. Each piece rests in its normal, visible state and the keyframes only
+ * describe where it comes from, so the page is complete even if no animation runs.
+ */
+@keyframes intro-curtain {
+  0% {
+    transform: none;
+    visibility: visible;
+  }
+  60% {
+    transform: none;
+    visibility: visible;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  100% {
+    transform: translateY(-100%);
+    visibility: visible;
+  }
+}
+@keyframes intro-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes intro-portrait {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes intro-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@utility intro-curtain {
+  visibility: hidden;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: intro-curtain 1.35s;
+  }
+}
+@utility intro-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: intro-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+@utility intro-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: intro-in 0.35s ease-out backwards;
+  }
+}
+@utility intro-portrait {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: intro-portrait 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+@utility intro-fade {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: intro-fade 0.35s ease-out backwards;
+  }
+}
+@utility intro-line {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: intro-line 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+/*
+ * Lift and glow. The outer box stays still and holds the hover, so the raised part can never
+ * slide out from under the pointer. The glow is a fixed shadow whose opacity fades.
+ */
+@utility lift-body {
+  position: relative;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: 0 0.5rem 2.25rem -0.25rem color-mix(in oklch, var(--brand) 38%, transparent);
+    opacity: 0;
+    transition: opacity 0.45s ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+@utility lift {
+  --lift-by: -6px;
+  &:has(> .lift-small) {
+    --lift-by: -3px;
+  }
+  @media (hover: hover) {
+    &:hover > .lift-body {
+      transform: translateY(var(--lift-by));
+    }
+    &:hover > .lift-body::before {
+      opacity: 1;
+    }
+  }
+  &:active > .lift-body,
+  &:has(:focus-visible) > .lift-body {
+    transform: translateY(var(--lift-by));
+    transition-duration: 0.15s;
+  }
+  &:active > .lift-body::before,
+  &:has(:focus-visible) > .lift-body::before {
+    opacity: 1;
+    transition-duration: 0.15s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & > .lift-body {
+      transform: none !important;
+    }
+  }
+}

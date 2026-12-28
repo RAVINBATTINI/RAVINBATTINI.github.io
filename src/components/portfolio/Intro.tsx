@@ -1,62 +1,49 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
 import { profile } from "@/content/portfolio";
-import { EASE } from "./motion";
 
-/** How long the opening curtain stays before the page is revealed. */
-export const INTRO_SECONDS = 2.2;
+/**
+ * The opening runs in CSS from the first paint, so it never waits for scripts and always
+ * ends with the page visible. Seconds from page load; everything has settled before 2s.
+ */
+export const OPENING = {
+  portrait: 1,
+  headline: 0.95,
+  headlineStep: 0.12,
+  header: 1.3,
+  role: 1.38,
+  line: 1.45,
+  text: 1.52,
+  buttons: 1.6,
+} as const;
 
+export const after = (seconds: number) => ({ animationDelay: `${seconds}s` });
+
+/** A curtain that spells out the name, then lifts off the page. */
 export function Intro() {
-  const reduce = useReducedMotion();
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setVisible(false), reduce ? 0 : INTRO_SECONDS * 1000);
-    return () => window.clearTimeout(timer);
-  }, [reduce]);
-
-  const letters = Array.from(profile.name);
-
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          aria-hidden="true"
-          className="fixed inset-0 z-[80] grid place-items-center bg-background"
-          exit={{ y: "-100%" }}
-          transition={{ duration: 0.9, ease: EASE }}
-        >
-          <div className="px-6 text-center">
-            <p className="display overflow-hidden text-[clamp(2.75rem,11vw,8rem)] italic">
-              {letters.map((letter, index) => (
-                <motion.span
-                  key={index}
-                  className="inline-block"
-                  initial={{ y: "110%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.9, ease: EASE, delay: 0.15 + index * 0.04 }}
-                >
-                  {letter === " " ? "\u00A0" : letter}
-                </motion.span>
-              ))}
-            </p>
-            <motion.span
-              className="mx-auto mt-6 block h-px w-40 origin-left bg-foreground/40"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 1.4, ease: EASE, delay: 0.5 }}
-            />
-            <motion.p
-              className="eyebrow mt-6 text-muted-foreground"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.9 }}
+    <div
+      aria-hidden="true"
+      className="intro-curtain pointer-events-none fixed inset-0 z-[80] grid place-items-center bg-background"
+    >
+      <div className="px-6 text-center">
+        <p className="display overflow-hidden text-[clamp(2.75rem,11vw,8rem)] italic">
+          {Array.from(profile.name).map((letter, index) => (
+            <span
+              key={index}
+              className="intro-rise inline-block"
+              style={after(0.05 + index * 0.02)}
             >
-              {profile.brandLine}
-            </motion.p>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+              {letter === " " ? "\u00A0" : letter}
+            </span>
+          ))}
+        </p>
+        <span
+          className="intro-line mx-auto mt-6 block h-px w-40 origin-left bg-foreground/40"
+          style={after(0.15)}
+        />
+        <p className="eyebrow intro-fade mt-6 text-muted-foreground" style={after(0.25)}>
+          {profile.brandLine}
+        </p>
+      </div>
+    </div>
   );
 }

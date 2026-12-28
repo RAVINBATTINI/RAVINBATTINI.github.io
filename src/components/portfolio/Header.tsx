@@ -1,14 +1,27 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useState } from "react";
-import { contact, profile, sections, ui } from "@/content/portfolio";
-import { EASE, useLayer } from "./motion";
+import { useCallback, useState, type MouseEvent } from "react";
+import { contact, profile, sections, ui, type SectionId } from "@/content/portfolio";
+import { after, OPENING } from "./Intro";
+import { EASE, scrollToCard, useLayer } from "./motion";
+import { Lift } from "./parts";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   useLayer(open, close);
+  const navigate = useNavigate();
+
+  // The page glides to the section's card, and the section then opens out of it.
+  const goTo = (event: MouseEvent, id: SectionId) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    close();
+    scrollToCard(id, () => {
+      void navigate({ to: "/", search: { open: id }, resetScroll: false });
+    });
+  };
 
   const links = [
     { label: "GitHub", href: contact.github },
@@ -19,7 +32,10 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-[70] flex items-center justify-between gap-4 px-5 py-3 md:px-12 md:py-5">
+      <header
+        style={after(OPENING.header)}
+        className="intro-in fixed inset-x-0 top-0 z-[70] flex items-center justify-between gap-4 px-5 py-3 md:px-12 md:py-5"
+      >
         <a
           href="#top"
           onClick={close}
@@ -30,32 +46,38 @@ export function Header() {
           {profile.name}
         </a>
         <div className="flex items-center gap-2">
-          {!open && <ThemeToggle />}
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            aria-expanded={open}
-            aria-controls="site-menu"
-            className={`inline-flex h-11 items-center gap-3 rounded-full border pl-5 pr-4 transition-colors duration-500 ${
-              open
-                ? "border-background/30 text-background hover:border-background"
-                : "border-border bg-background/60 text-foreground backdrop-blur-md hover:border-foreground"
-            }`}
-          >
-            <span className="eyebrow">{open ? ui.close : ui.menu}</span>
-            <span aria-hidden="true" className="relative block h-2.5 w-4">
-              <span
-                className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ${
-                  open ? "top-1/2 rotate-45" : "top-0"
-                }`}
-              />
-              <span
-                className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ${
-                  open ? "top-1/2 -rotate-45" : "bottom-0"
-                }`}
-              />
-            </span>
-          </button>
+          {!open && (
+            <Lift kind="button">
+              <ThemeToggle />
+            </Lift>
+          )}
+          <Lift kind="button">
+            <button
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              aria-expanded={open}
+              aria-controls="site-menu"
+              className={`inline-flex h-11 items-center gap-3 rounded-full border pl-5 pr-4 transition-colors duration-500 ${
+                open
+                  ? "border-background/30 text-background hover:border-background"
+                  : "border-border bg-background/60 text-foreground backdrop-blur-md hover:border-foreground"
+              }`}
+            >
+              <span className="eyebrow">{open ? ui.close : ui.menu}</span>
+              <span aria-hidden="true" className="relative block h-2.5 w-4">
+                <span
+                  className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ${
+                    open ? "top-1/2 rotate-45" : "top-0"
+                  }`}
+                />
+                <span
+                  className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ${
+                    open ? "top-1/2 -rotate-45" : "bottom-0"
+                  }`}
+                />
+              </span>
+            </button>
+          </Lift>
         </div>
       </header>
 
@@ -84,7 +106,7 @@ export function Header() {
                       to="/"
                       search={{ open: section.id }}
                       resetScroll={false}
-                      onClick={close}
+                      onClick={(event) => goTo(event, section.id)}
                       className="group flex items-baseline gap-5 py-4 md:py-5"
                     >
                       <span className="eyebrow w-6 shrink-0 opacity-60">{section.number}</span>

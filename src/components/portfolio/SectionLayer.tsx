@@ -4,6 +4,7 @@ import { sections, ui, type Section } from "@/content/portfolio";
 import { ArrowUpRight, SectionGlyph } from "./icons";
 import { Layer, LayerHeading } from "./Layer";
 import { EASE } from "./motion";
+import { Drift } from "./scroll";
 import { SectionContent } from "./SectionContent";
 
 export function SectionLayer({ section, active }: { section: Section; active: boolean }) {
@@ -28,7 +29,9 @@ export function SectionLayer({ section, active }: { section: Section; active: bo
             animate={{ opacity: 1, rotate: 0, scale: 1 }}
             transition={{ duration: 1.4, ease: EASE, delay: 0.35 }}
           >
-            <SectionGlyph id={section.id} className="size-24 md:size-64" />
+            <Drift distance={48}>
+              <SectionGlyph id={section.id} className="size-24 md:size-64" />
+            </Drift>
           </motion.div>
           <p className="eyebrow text-brand">{section.number}</p>
           <div className="mt-6 max-w-[15ch] text-[clamp(2.75rem,9vw,8.5rem)]">

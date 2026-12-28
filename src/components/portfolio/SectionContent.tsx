@@ -17,7 +17,7 @@ import {
   type SectionId,
 } from "@/content/portfolio";
 import { ArrowUpRight, GithubIcon, InstagramIcon, MailIcon, WhatsappIcon } from "./icons";
-import { Label, Prose, Reveal } from "./parts";
+import { Label, Lift, Prose, Reveal } from "./parts";
 
 export const projectImages = { "kits-timetable": kitsShot.url } as const;
 
@@ -149,49 +149,51 @@ function Projects() {
         return (
           <li key={project.id}>
             <Reveal index={index} className="h-full">
-              <Link
-                to="/"
-                search={{ open: "projects", project: project.id }}
-                resetScroll={false}
-                data-origin={`project-${project.id}`}
-                className="group flex h-full flex-col overflow-hidden rounded-md border border-border bg-card transition-colors duration-500 hover:border-foreground/60"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-muted">
-                  {image ? (
-                    <img
-                      src={image}
-                      alt={project.imageAlt}
-                      width={1440}
-                      height={900}
-                      loading="lazy"
-                      className="size-full object-cover object-top transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
-                    />
-                  ) : (
-                    <div className="grid size-full place-items-center p-8">
-                      <p className="display text-center text-5xl italic text-foreground/25 md:text-6xl">
-                        {project.technologies[0] ?? project.kind}
-                      </p>
-                    </div>
-                  )}
-                </div>
-                <div className="flex flex-1 flex-col p-6 md:p-8">
-                  <p className="eyebrow text-muted-foreground">
-                    <span className="text-brand">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="mx-3 inline-block h-px w-6 bg-border align-middle" />
-                    {project.kind} · {project.status}
-                  </p>
-                  <h3 className="display mt-5 text-4xl md:text-5xl">{project.name}</h3>
-                  <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
-                    {project.intro}
-                  </p>
-                  <span className="mt-8 flex items-center gap-3 pt-2">
-                    <span className="eyebrow">{ui.viewProject}</span>
-                    <span className="grid size-10 place-items-center rounded-full border border-border transition-colors duration-500 group-hover:border-foreground group-hover:bg-foreground group-hover:text-background">
-                      <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" />
+              <Lift>
+                <Link
+                  to="/"
+                  search={{ open: "projects", project: project.id }}
+                  resetScroll={false}
+                  data-origin={`project-${project.id}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-md border border-border bg-card transition-colors duration-500 hover:border-foreground/60"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-muted">
+                    {image ? (
+                      <img
+                        src={image}
+                        alt={project.imageAlt}
+                        width={1440}
+                        height={900}
+                        loading="lazy"
+                        className="size-full object-cover object-top transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
+                      />
+                    ) : (
+                      <div className="grid size-full place-items-center p-8">
+                        <p className="display text-center text-5xl italic text-foreground/25 md:text-6xl">
+                          {project.technologies[0] ?? project.kind}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col p-6 md:p-8">
+                    <p className="eyebrow text-muted-foreground">
+                      <span className="text-brand">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="mx-3 inline-block h-px w-6 bg-border align-middle" />
+                      {project.kind} · {project.status}
+                    </p>
+                    <h3 className="display mt-5 text-4xl md:text-5xl">{project.name}</h3>
+                    <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
+                      {project.intro}
+                    </p>
+                    <span className="mt-8 flex items-center gap-3 pt-2">
+                      <span className="eyebrow">{ui.viewProject}</span>
+                      <span className="grid size-10 place-items-center rounded-full border border-border transition-colors duration-500 group-hover:border-foreground group-hover:bg-foreground group-hover:text-background">
+                        <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" />
+                      </span>
                     </span>
-                  </span>
-                </div>
-              </Link>
+                  </div>
+                </Link>
+              </Lift>
             </Reveal>
           </li>
         );
@@ -366,24 +368,26 @@ function Connect() {
         {cards.map((card, index) => (
           <li key={card.label}>
             <Reveal index={index % 2} className="h-full">
-              <a
-                href={card.href}
-                {...(card.href.startsWith("http")
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-                className="group relative flex h-full min-h-48 flex-col justify-between overflow-hidden rounded-md border border-border bg-card p-6 transition-colors duration-500 hover:border-foreground hover:bg-foreground hover:text-background md:p-8"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <card.Icon className="size-8 transition-transform duration-700 ease-out group-hover:-rotate-6 group-hover:scale-110" />
-                  <ArrowUpRight className="size-6 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" />
-                </div>
-                <div className="mt-10 min-w-0">
-                  <p className="eyebrow opacity-70">{card.label}</p>
-                  <p className="display mt-3 break-all text-2xl leading-tight sm:text-3xl">
-                    {card.value}
-                  </p>
-                </div>
-              </a>
+              <Lift>
+                <a
+                  href={card.href}
+                  {...(card.href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  className="group relative flex h-full min-h-48 flex-col justify-between overflow-hidden rounded-md border border-border bg-card p-6 transition-colors duration-500 hover:border-foreground hover:bg-foreground hover:text-background md:p-8"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <card.Icon className="size-8 transition-transform duration-700 ease-out group-hover:-rotate-6 group-hover:scale-110" />
+                    <ArrowUpRight className="size-6 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" />
+                  </div>
+                  <div className="mt-10 min-w-0">
+                    <p className="eyebrow opacity-70">{card.label}</p>
+                    <p className="display mt-3 break-all text-2xl leading-tight sm:text-3xl">
+                      {card.value}
+                    </p>
+                  </div>
+                </a>
+              </Lift>
             </Reveal>
           </li>
         ))}

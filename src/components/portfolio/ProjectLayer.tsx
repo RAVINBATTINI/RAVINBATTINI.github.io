@@ -3,7 +3,7 @@ import { ui, type Project } from "@/content/portfolio";
 import { ArrowUpRight, GithubIcon } from "./icons";
 import { Layer, LayerHeading } from "./Layer";
 import { EASE } from "./motion";
-import { Label, Prose, Reveal } from "./parts";
+import { Label, Lift, Prose, Reveal } from "./parts";
 import { projectImages } from "./SectionContent";
 
 function Fact({ title, children }: { title: string; children: React.ReactNode }) {
@@ -57,26 +57,30 @@ export function ProjectLayer({ project }: { project: Project }) {
             {(project.liveUrl || project.githubUrl) && (
               <div className="mt-9 flex flex-wrap gap-3">
                 {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex h-14 items-center gap-4 rounded-full bg-foreground pl-7 pr-6 text-background transition-transform duration-500 hover:-translate-y-0.5"
-                  >
-                    <span className="eyebrow">{ui.viewLive}</span>
-                    <ArrowUpRight className="size-5 transition-transform duration-500 group-hover:rotate-45" />
-                  </a>
+                  <Lift kind="button">
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex h-14 items-center gap-4 rounded-full bg-foreground pl-7 pr-6 text-background transition-transform duration-500 hover:-translate-y-0.5"
+                    >
+                      <span className="eyebrow">{ui.viewLive}</span>
+                      <ArrowUpRight className="size-5 transition-transform duration-500 group-hover:rotate-45" />
+                    </a>
+                  </Lift>
                 )}
                 {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-14 items-center gap-3 rounded-full border border-border px-6 transition-colors duration-500 hover:border-foreground"
-                  >
-                    <GithubIcon className="size-5" />
-                    <span className="eyebrow">{ui.viewCode}</span>
-                  </a>
+                  <Lift kind="button">
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-14 items-center gap-3 rounded-full border border-border px-6 transition-colors duration-500 hover:border-foreground"
+                    >
+                      <GithubIcon className="size-5" />
+                      <span className="eyebrow">{ui.viewCode}</span>
+                    </a>
+                  </Lift>
                 )}
               </div>
             )}
